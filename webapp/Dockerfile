@@ -23,7 +23,7 @@
 # remotely-exploitable runtime with nothing in the diff to show for it. Bump
 # this version DELIBERATELY, in its own commit, with a comment naming the
 # reason — never by loosening it back to a floating tag.
-FROM node:26.13.1-alpine AS builder
+FROM node:26.15.1-alpine AS builder
 WORKDIR /app
 
 # Install dependencies
@@ -62,7 +62,7 @@ RUN npm run build
 # exact patch release as the builder above: the two stages must never drift
 # apart, or a rebuild could ship a patched builder and a vulnerable runtime.
 # Bump DELIBERATELY in its own commit, with a comment naming the reason.
-FROM node:26.13.1-alpine AS runner
+FROM node:26.15.1-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
